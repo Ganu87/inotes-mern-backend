@@ -12,6 +12,13 @@ const RESPONSE_MAPPING = {
         displayMessage: 'Completed',
         responseMessage: STATUS_CODES[200]
     },
+    error: {
+        success: false,
+        httpStatusCode: 200,
+        customStatusCode: `${APP_PREFIX}_2000`,
+        displayMessage: 'Error Occured',
+        responseMessage: STATUS_CODES[200]
+    },
     unauthorized: {
         success: false,
         httpStatusCode: 401,
