@@ -4,6 +4,7 @@ const User = require('../model/User')
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { responseObjectV1 } = require('../utils/responseObj');
+const fetchUser = require('../middleware/fetchUser');
 
 const router = express.Router();
 const JWT_SECRETE = 'g$g124';
@@ -57,7 +58,7 @@ router.post('/login', async (req, res) => {
             )
         }
 
-        const authToken = jwt.sign({ name: user.name, email: user.user }, JWT_SECRETE);
+        const authToken = jwt.sign({ name: user.name, email: user.email }, JWT_SECRETE);
         //res.status(201).json(savedUser);
         //res.status(201).json({authToken});
         res.send(
@@ -69,6 +70,25 @@ router.post('/login', async (req, res) => {
     } catch (error) {
         console.error('Error login user:', error);
         res.status(500).json({ message: 'Error login user', error: error.message });
+    }
+
+
+})
+
+router.post('/getUser',fetchUser, async (req, res) => {
+
+    try {
+        const email=req.user.email;
+        const user= await User.findOne({email}).select("-password");
+        res.send(
+            responseObjectV1({
+                message: "User Details",
+                data: user,
+            })
+        );
+    } catch (error) {
+        console.error('Error login user:', error);
+        res.status(500).json({ message: 'Error get user', error: error.message });
     }
 
 
