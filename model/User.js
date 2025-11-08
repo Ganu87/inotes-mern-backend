@@ -20,4 +20,6 @@ const userSchema= new mongoose.Schema({
     }
 });
 
-module.exports=mongoose.model('users',userSchema);
+const User=mongoose.model('users',userSchema);
+User.createIndexes();
+module.exports=User;
