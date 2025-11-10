@@ -29,6 +29,7 @@ router.post('/create', async (req, res) => {
         //res.status(201).json({authToken});
         res.send(
             responseObjectV1({
+                type: 'ok',
                 message: "User Created",
                 data: { authToken },
             })
@@ -82,6 +83,7 @@ router.post('/getUser',fetchUser, async (req, res) => {
         const user= await User.findOne({email}).select("-password");
         res.send(
             responseObjectV1({
+                type: 'ok',
                 message: "User Details",
                 data: user,
             })
